@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/lora";
+
+@theme inline {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-serif: "Lora Variable", Georgia, serif;
+  --color-background: #fbfaf6;
+  --color-foreground: #1a332d;
+  --color-primary: #175b49;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #edf3ee;
+  --color-muted-foreground: #53655f;
+  --color-ring: #2d7965;
+  --color-border: #d9e0da;
+  --color-destructive: #a72d2d;
+  --color-destructive-foreground: #ffffff;
+  --color-accent: #e2eee7;
+  --color-accent-foreground: #134c3c;
+  --color-input: #c6d1ca;
+  --radius: 0.625rem;
+}
+
+body {
+  @apply bg-background font-sans text-foreground antialiased;
+}

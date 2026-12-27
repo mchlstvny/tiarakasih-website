@@ -1,0 +1,43 @@
+{
+  "name": "tiarakasih-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test scripts/*.test.mjs",
+    "test:auth": "node scripts/uji-auth.mjs",
+    "test:workbook": "UJI_WORKBOOK=1 node --test scripts/database.test.mjs",
+    "mock:validasi": "node scripts/import-mock/index.mjs",
+    "mock:impor": "node scripts/import-mock/index.mjs --impor",
+    "mock:verifikasi": "node scripts/import-mock/index.mjs --verifikasi"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/lora": "^6.0.1",
+    "@radix-ui/react-slot": "^1.5.6",
+    "@supabase/supabase-js": "^2.121.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "pg": "^8.23.1",
+    "read-excel-file": "^9.3.32",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  }
+}
