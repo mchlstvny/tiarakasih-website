@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { Masuk } from '@/features/autentikasi/Masuk'
 import { useAutentikasi } from '@/features/autentikasi/useAutentikasi'
+import { Dashboard } from '@/features/dashboard/Dashboard'
 import { menu, TataLetak } from './TataLetak'
 
 function Rute({ klien }: { klien: SupabaseClient }) {
@@ -37,7 +38,7 @@ function Rute({ klien }: { klien: SupabaseClient }) {
   return (
     <Routes>
       <Route element={<TataLetak email={status.email} {...aksi} />}>
-        <Route path="/dashboard" element={<p className="mt-3 text-muted-foreground">Pilih menu untuk membuka data pekerja atau keterampilan.</p>} />
+        <Route path="/dashboard" element={<Dashboard klien={klien} />} />
         <Route path="/pekerja" element={<p className="mt-3 text-muted-foreground">Pengelolaan data pekerja belum tersedia.</p>} />
         <Route path="/keterampilan" element={<p className="mt-3 text-muted-foreground">Pengelolaan keterampilan belum tersedia.</p>} />
       </Route>

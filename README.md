@@ -6,7 +6,8 @@ Sistem internal Yayasan Tiara Kasih di Makassar untuk mengelola data pekerja. Ak
 
 - **Selesai** — Login email dan kata sandi, pemeriksaan admin aktif, sesi persisten, logout, serta navigasi desktop dan seluler.
 - **Basis data pengembangan** — Tiga migrasi sudah diterapkan. Sepuluh tabel menggunakan Row Level Security (RLS) dan bucket foto bersifat privat. Impor melalui SQL Editor sudah selesai.
-- **Tahap berikutnya** — Dashboard, Data Pekerja, dan Keterampilan memiliki rute terlindungi. Statistik, formulir pendaftaran, dan pengelolaan data masih dalam rencana.
+- **Dashboard** — Statistik pekerja dan grafik ketersediaan serta kompetensi menggunakan data Supabase. Data diperbarui saat tab kembali aktif dan setiap 30 detik selama halaman terlihat.
+- **Tahap berikutnya** — Data Pekerja dan Keterampilan sudah memiliki rute terlindungi. Formulir pendaftaran dan pengelolaan data masih dalam rencana.
 
 Proyek Supabase **tiarakasih-website** di Singapura digunakan khusus untuk pengembangan. Untuk menjalankan aplikasi dengan proyek ini, cukup siapkan konfigurasi frontend di bawah. **Jangan jalankan ulang migrasi atau impor.**
 
@@ -32,12 +33,12 @@ Buka alamat yang ditampilkan Vite. Gunakan email dan kata sandi akun Supabase Au
 Aplikasi memverifikasi identitas pengguna dan memanggil `admin_aktif()` saat masuk, memulihkan sesi, dan kembali ke tab aktif. RLS membatasi akses data langsung di Supabase.
 
 1. Buka `/pekerja` tanpa sesi. Aplikasi mengarahkan ke `/masuk`. Setelah login admin berhasil, aplikasi mengembalikan Anda ke halaman tersebut.
-2. Muat ulang halaman. Sesi tetap aktif. Uji menu Dashboard, Data Pekerja, dan Keterampilan. Pada layar kecil, buka menu melalui tombol navigasi.
+2. Muat ulang halaman. Sesi tetap aktif. Buka Dashboard dan bandingkan jumlah pekerja dengan distribusi status. Status kosong muncul sebagai **Belum Diketahui**. Setiap pekerja dihitung sekali per jenis pekerjaan, sehingga jumlah kompetensi dapat melebihi jumlah pekerja.
 3. Klik **Keluar** untuk mengakhiri sesi perangkat ini. Buka `/dashboard` secara langsung untuk memastikan akses meminta login kembali.
 
 | Perintah | Cakupan |
 |---|---|
-| `npm test` | Migrasi, akses berdasarkan peran, dan aturan data di PostgreSQL sementara melalui PGlite. Auth dan Storage disimulasikan. |
+| `npm test` | Perhitungan Dashboard, migrasi, akses berdasarkan peran, dan aturan data di PostgreSQL sementara melalui PGlite. Auth dan Storage disimulasikan. |
 | `npm run build -- --mode development` | Pemeriksaan TypeScript dan build dengan konfigurasi pengembangan. |
 | `npm run test:auth` | Akses anonim, kredensial salah, serta login dan logout akun uji yang tersedia di Supabase pengembangan. |
 
