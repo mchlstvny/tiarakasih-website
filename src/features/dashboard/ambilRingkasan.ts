@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { hitungRingkasan, type PekerjaDashboard } from './ringkasan'
-
-export class AksesDitolak extends Error {}
+import { AksesDitolak, periksaAkses } from '@/lib/akses'
 
 export async function ambilRingkasan(klien: SupabaseClient, signal: AbortSignal) {
   const daftar: PekerjaDashboard[] = []
@@ -22,11 +21,6 @@ export async function ambilRingkasan(klien: SupabaseClient, signal: AbortSignal)
   }
 
   // RLS dapat mengembalikan nol baris setelah akses admin dicabut.
-  if (!daftar.length) {
-    const hasil = await klien.rpc('admin_aktif').abortSignal(signal)
-    if (hasil.status === 401 || hasil.status === 403 || hasil.error?.code === '42501') throw new AksesDitolak()
-    if (hasil.error) throw new Error('Gagal memeriksa akses.')
-    if (hasil.data !== true) throw new AksesDitolak()
-  }
+  if (!daftar.length) await periksaAkses(klien, signal)
   return hitungRingkasan(daftar)
 }

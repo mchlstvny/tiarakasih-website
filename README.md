@@ -7,7 +7,8 @@ Sistem internal Yayasan Tiara Kasih di Makassar untuk mengelola data pekerja. Ak
 - **Selesai** — Login email dan kata sandi, pemeriksaan admin aktif, sesi persisten, logout, serta navigasi desktop dan seluler.
 - **Basis data pengembangan** — Tiga migrasi sudah diterapkan. Sepuluh tabel menggunakan Row Level Security (RLS) dan bucket foto bersifat privat. Impor melalui SQL Editor sudah selesai.
 - **Dashboard** — Statistik pekerja dan grafik ketersediaan serta kompetensi menggunakan data Supabase. Data diperbarui saat tab kembali aktif dan setiap 30 detik selama halaman terlihat.
-- **Tahap berikutnya** — Data Pekerja dan Keterampilan sudah memiliki rute terlindungi. Formulir pendaftaran dan pengelolaan data masih dalam rencana.
+- **Data Pekerja** — Daftar dan detail tersedia untuk admin aktif. Pencarian mencakup nama dan ID. Filter kompetensi dan pengalaman minimal berlaku pada pekerjaan yang sama. Daftar menampilkan 10 pekerja per halaman.
+- **Tahap berikutnya** — Tombol Tambah Pekerja dinonaktifkan sampai formulir pendaftaran tersedia. Pengeditan profil dan pengelolaan katalog keterampilan masih dalam rencana.
 
 Proyek Supabase **tiarakasih-website** di Singapura digunakan khusus untuk pengembangan. Untuk menjalankan aplikasi dengan proyek ini, cukup siapkan konfigurasi frontend di bawah. **Jangan jalankan ulang migrasi atau impor.**
 
@@ -38,7 +39,7 @@ Aplikasi memverifikasi identitas pengguna dan memanggil `admin_aktif()` saat mas
 
 | Perintah | Cakupan |
 |---|---|
-| `npm test` | Perhitungan Dashboard, migrasi, akses berdasarkan peran, dan aturan data di PostgreSQL sementara melalui PGlite. Auth dan Storage disimulasikan. |
+| `npm test` | Perhitungan Dashboard, umur, pengalaman, alasan kesiapan, migrasi, akses berdasarkan peran, dan aturan data di PostgreSQL sementara melalui PGlite. Auth dan Storage disimulasikan. |
 | `npm run build -- --mode development` | Pemeriksaan TypeScript dan build dengan konfigurasi pengembangan. |
 | `npm run test:auth` | Akses anonim, kredensial salah, serta login dan logout akun uji yang tersedia di Supabase pengembangan. |
 

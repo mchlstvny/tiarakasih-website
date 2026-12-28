@@ -80,7 +80,7 @@ export function TataLetak({ email, logout, keluar, errorKeluar }: Properti) {
         </header>
         <main className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-10">
           {errorKeluar && <p role="alert" className="mb-5 text-destructive">Gagal keluar. Periksa koneksi dan coba lagi.</p>}
-          <h1 className="text-3xl font-semibold tracking-tight">{halaman?.label}</h1>
+          {halaman && <h1 className="text-3xl font-semibold tracking-tight">{halaman.label}</h1>}
           <Outlet />
         </main>
       </div>

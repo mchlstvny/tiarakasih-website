@@ -6,7 +6,7 @@ export const statusPekerja = [
   { kode: 'BELUM_DIKETAHUI', label: 'Belum Diketahui', warna: '#a372ae' },
 ] as const
 
-const jenisPekerjaan = [
+export const jenisPekerjaan = [
   { kode: 'NEWBORN', label: 'Bayi baru lahir' },
   { kode: 'BAYI', label: 'Bayi' },
   { kode: 'BALITA', label: 'Balita' },

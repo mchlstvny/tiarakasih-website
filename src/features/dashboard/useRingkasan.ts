@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { AksesDitolak, ambilRingkasan } from './ambilRingkasan'
+import { ambilRingkasan } from './ambilRingkasan'
+import { AksesDitolak } from '@/lib/akses'
 import type { Ringkasan } from './ringkasan'
 
 type Status =
